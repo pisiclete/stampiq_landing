@@ -10,6 +10,7 @@ StampIQ Landing is the static marketing site and legal pages for stampiq.io, bui
 The site is active. The latest commit on 2026-11-18 rebuilt the promo code pages with a code field, Professional features, platform store badges, desktop QR handoff, and eleven-language pricing across the Free, Premium, and Professional plans. One open issue remains: final pricing and producibility confirmation from DDM for the DBZ 22 insert.
 
 ## Recent activity
+- 2026-12-17: Dark mode plan committed: Safari Adaptive Dark Mode findings, migration items with checks, line inventory and decisions (c8d52ed)
 - 2026-11-18: Promo code pages rebuilt with code field, Professional features, store badge, desktop QR handoff, and eleven-language pricing (commit 9e28447)
 - 2026-11-17: Ad code /p/<CODE> routes wired to App Store and Google Play with platform-specific referrer; desktop shows the code (54c1491)
 - 2026-11-15: YouTube ad code paths served as static 200 pages for Google Ads, excluded from sitemap (1 commit)
@@ -39,7 +40,6 @@ The site is active. The latest commit on 2026-11-18 rebuilt the promo code pages
 - 2026-07-13: Synced CLAUDE.md (7260173)
 - 2026-07-12: Synced CLAUDE.md (f651a50)
 - 2026-07-11: Synced CLAUDE.md (3f3d42b)
-- 2026-07-10: Synced CLAUDE.md (74dca1f)
 
 ## Open issues
 - Obtain final pricing and producibility confirmation from DDM for DBZ 22 insert.
