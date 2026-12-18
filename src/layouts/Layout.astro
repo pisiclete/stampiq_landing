@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/responsive.css';
+import ThemeScript from '../components/ThemeScript.astro';
 import { PAGE_LANGS, PREFIXED_LANGS, PREFIX_GROUP } from '../i18n/langs.mjs';
 
 interface Props {
@@ -36,6 +37,10 @@ const hreflangs = alternates ? SUPPORTED.filter((l) => alternates[l]) : SUPPORTE
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121411" />
+    <ThemeScript />
     <meta name="apple-itunes-app" content="app-id=6760778035" />
     {/* Before the script below, which reads them to find this page in another language. */}
     {hreflangs.map(l => (
@@ -155,7 +160,7 @@ const hreflangs = alternates ? SUPPORTED.filter((l) => alternates[l]) : SUPPORTE
 
     <style is:global>
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { font-family: 'Roboto', -apple-system, sans-serif; background: #fff; color: #222; scroll-behavior: smooth; }
+      html, body { font-family: 'Roboto', -apple-system, sans-serif; background: var(--siq-surface); color: var(--siq-fg); scroll-behavior: smooth; }
       a { color: inherit; }
       img { max-width: 100%; }
       section { scroll-margin-top: 80px; }

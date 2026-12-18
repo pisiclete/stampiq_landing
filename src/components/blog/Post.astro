@@ -71,7 +71,7 @@ const structured = {
         </div>
         <div class="post-hero__visual">
           {DECOR.map((d) => (
-            <img class="post-hero__decor" src="/assets/decor/stamp-silhouette-white.svg" alt="" style={`width:${d.width}px;${d.style};transform:rotate(${d.rotate}deg)`} />
+            <img class="post-hero__decor siq-decor-stamp" src="/assets/decor/stamp-silhouette-white.svg" alt="" style={`width:${d.width}px;${d.style};transform:rotate(${d.rotate}deg)`} />
           ))}
           {visual.type === 'stamp' && <figure class="stamp stamp--hero"><Picture image={visual.stamp.image} alt={visual.stamp.name[lang]} sizes="460px" eager /></figure>}
           {visual.type === 'stamp-fan' && (

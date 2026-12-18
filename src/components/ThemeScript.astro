@@ -1,0 +1,22 @@
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var system = matchMedia('(prefers-color-scheme: dark)');
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    var bars = {};
+    metas.forEach(function (m) { bars[m.media.indexOf('dark') > -1 ? 'dark' : 'light'] = m.content; });
+    function stored() {
+      try { var t = localStorage.getItem('theme'); return t === 'dark' || t === 'light' ? t : null; } catch (_) { return null; }
+    }
+    function apply(theme) {
+      root.dataset.theme = theme;
+      metas.forEach(function (m) { m.content = bars[theme]; });
+    }
+    apply(stored() || (system.matches ? 'dark' : 'light'));
+    system.addEventListener('change', function (e) { if (!stored()) apply(e.matches ? 'dark' : 'light'); });
+    window.siqSetTheme = function (theme) {
+      try { localStorage.setItem('theme', theme); } catch (_) {}
+      apply(theme);
+    };
+  })();
+</script>

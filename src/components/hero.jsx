@@ -39,7 +39,7 @@ export const Hero = () => {
               <div key={s.vKey} style={{ minWidth: 110, whiteSpace: 'nowrap' }}>
                 <div className="siq-hero-stat-v" style={{
                   fontSize: 32, fontWeight: 800, lineHeight: 1, marginBottom: 4,
-                  background: 'linear-gradient(135deg, #2D5016 0%, #66E204 50%, #A8E063 100%)',
+                  background: SIQ.gradStats,
                   WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent',
                 }} dangerouslySetInnerHTML={{ __html: t(s.vKey) }}/>
                 <div className="siq-hero-stat-l" style={{ color: SIQ.fgMuted, fontSize: 13 }} dangerouslySetInnerHTML={{ __html: t(s.lKey) }}/>
@@ -48,22 +48,22 @@ export const Hero = () => {
           </div>
         </div>
         <div className="siq-phone-wrap" style={{ position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 600 }}>
-          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" style={{
+          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" className="siq-decor-stamp" style={{
             position: 'absolute', top: '8%', left: '50%',
             width: 180, opacity: 1, transform: 'translateX(-130%) rotate(-18deg)',
             zIndex: 0, pointerEvents: 'none',
           }}/>
-          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" style={{
+          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" className="siq-decor-stamp" style={{
             position: 'absolute', top: '20%', left: '50%',
             width: 160, opacity: 1, transform: 'translateX(60%) rotate(15deg)',
             zIndex: 0, pointerEvents: 'none',
           }}/>
-          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" style={{
+          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" className="siq-decor-stamp" style={{
             position: 'absolute', bottom: '10%', left: '50%',
             width: 170, opacity: 1, transform: 'translateX(-150%) rotate(22deg)',
             zIndex: 0, pointerEvents: 'none',
           }}/>
-          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" style={{
+          <img src="/assets/decor/stamp-silhouette-white.svg" alt="" aria-hidden="true" className="siq-decor-stamp" style={{
             position: 'absolute', top: '55%', right: -100,
             width: 220, opacity: 1, transform: 'rotate(-8deg)',
             zIndex: 0, pointerEvents: 'none',

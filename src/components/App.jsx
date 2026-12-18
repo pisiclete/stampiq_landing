@@ -15,7 +15,7 @@ import { FAQ, FinalCTA } from './cta';
 export default function App({ lang = 'en' }) {
   return (
     <I18nProvider lang={lang}>
-      <div style={{ background: 'white', color: SIQ.fg, fontFamily: "'Roboto', -apple-system, sans-serif", lineHeight: 1.6 }}>
+      <div style={{ background: SIQ.surface, color: SIQ.fg, fontFamily: "'Roboto', -apple-system, sans-serif", lineHeight: 1.6 }}>
         <AnnouncementBar/>
         <Header/>
         <Hero/>

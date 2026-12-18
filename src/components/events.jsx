@@ -42,7 +42,7 @@ export const AnnouncementBar = () => {
 
   return (
     <div id="siq-ibb-bar" className="siq-ibb" style={{
-      background: SIQ.footer, color: 'white',
+      background: SIQ.footer, color: SIQ.white,
     }}>
       <div className="siq-ibb-bar-inner" style={{
         position: 'relative',
@@ -51,7 +51,7 @@ export const AnnouncementBar = () => {
       }}>
         <a href={`${home}#events`} style={{
           display: 'inline-flex', alignItems: 'center', gap: 10,
-          color: 'white', textDecoration: 'none', fontSize: 14, fontWeight: 500,
+          color: SIQ.white, textDecoration: 'none', fontSize: 14, fontWeight: 500,
         }}>
           <span className="siq-ibb-bar-long" dangerouslySetInnerHTML={{ __html: t('ibb.bar.text') }}/>
           <span className="siq-ibb-bar-short" style={{ display: 'none' }} dangerouslySetInnerHTML={{ __html: t('ibb.bar.short') }}/>
@@ -73,7 +73,7 @@ export const AnnouncementBar = () => {
           style={{
             position: 'absolute', right: 20, top: '50%', transform: 'translateY(-50%)',
             background: 'transparent', border: 'none', cursor: 'pointer',
-            color: 'rgba(255,255,255,0.55)', fontSize: 18, lineHeight: 1,
+            color: SIQ.whiteA[55], fontSize: 18, lineHeight: 1,
             padding: '2px 4px',
           }}>×</button>
       </div>
@@ -91,13 +91,13 @@ const EventCard = ({ event }) => {
 
   return (
     <div className="siq-event" style={{
-      background: 'white', borderRadius: 20, overflow: 'hidden',
+      background: SIQ.surface, borderRadius: 20, overflow: 'hidden',
       border: `1px solid ${SIQ.border}`,
-      boxShadow: '0 10px 40px rgba(0,0,0,0.08)',
+      boxShadow: `0 10px 40px ${SIQ.shade[8]}`,
     }}>
       <a href={event.url} target="_blank" rel="noopener" className="siq-event-media" style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        height: 168, padding: 20, background: '#FFFFFF',
+        height: 168, padding: 20, background: SIQ.white,
         borderBottom: `1px solid ${SIQ.border}`,
       }}>
         <img
@@ -126,9 +126,9 @@ const EventCard = ({ event }) => {
       <div className="siq-event-cta" style={{ padding: '0 28px 28px' }}>
         <a href={event.url} target="_blank" rel="noopener" style={{
           display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 20px',
-          background: SIQ.green, color: 'white', borderRadius: 25,
+          background: SIQ.green, color: SIQ.white, borderRadius: 25,
           textDecoration: 'none', fontSize: 14, fontWeight: 600,
-          boxShadow: '0 6px 16px rgba(102,226,4,0.35)',
+          boxShadow: `0 6px 16px ${SIQ.greenA35}`,
         }}><span dangerouslySetInnerHTML={{ __html: t('events.cta') }}/><Icons.Arrow size={16}/></a>
       </div>
     </div>
@@ -138,7 +138,7 @@ const EventCard = ({ event }) => {
 export const Events = () => {
   const t = useT();
   return (
-    <section id="events" className="siq-section siq-ibb" style={{ padding: '110px 0', background: '#FFFFFF' }}>
+    <section id="events" className="siq-section siq-ibb" style={{ padding: '110px 0', background: SIQ.surface }}>
       <div className="siq-container" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
         <div className="siq-section-intro" style={{ textAlign: 'center', marginBottom: 50 }}>
           <SectionEyebrow><span dangerouslySetInnerHTML={{ __html: t('events.eyebrow') }}/></SectionEyebrow>

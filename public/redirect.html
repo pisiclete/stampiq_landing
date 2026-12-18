@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>StampIQ — Redirecting…</title>
 
     <!-- QR-code landing. The script below detects iOS/Android and sends the
@@ -12,6 +13,18 @@
     <meta http-equiv="refresh" content="0; url=/">
 
     <style>
+        :root {
+            color-scheme: light dark;
+            --siq-bg: #F9F9F9;
+            --siq-fg: #222222;
+            --siq-green: #66E204;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --siq-bg: #121411;
+                --siq-fg: #EDEDED;
+            }
+        }
         body {
             font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             display: flex;
@@ -19,15 +32,15 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background-color: #F9F9F9;
-            color: #222222;
+            background-color: var(--siq-bg);
+            color: var(--siq-fg);
         }
         .redirect-message {
             text-align: center;
             padding: 20px;
         }
         a {
-            color: #66E204;
+            color: var(--siq-green);
             text-decoration: none;
             font-weight: 600;
         }

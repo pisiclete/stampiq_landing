@@ -1,6 +1,6 @@
 # Dark mode plan for stampiq.io
 
-Status: draft, 2026-12-17. Every item has an ID and a check. An item is done when its check passes.
+Status: built 2026-12-17; checks V1–V6 pass. ADM in the page matrix needs Safari 27.3, which this machine does not have (Safari 27.2). Every item has an ID and a check. An item is done when its check passes.
 
 ## Background
 
@@ -87,7 +87,7 @@ These must look identical in light and dark.
 | F4 | Google Play badges | `public/assets/badges/play-store.svg`, `badges/store/google-play-*.png` (11) | Same as F3, following Google's badge rules. |
 | F5 | Desktop QR code | `PromoPage.astro:119–121, 241–249, 475–497` | `.qr-card` stays white with black modules in both themes. |
 | F6 | Swiss flag | `components.jsx:67` `SwissFlag` | `#FF0000` and `white` stay fixed. |
-| F7 | Stamp silhouettes | `public/assets/decor/stamp-silhouette-white.svg`, `-lightgreen.svg`, in `hero.jsx:51–66`, `cta.jsx:115`, `PromoPage.astro:127–130`, `Post.astro:74` | They sit on green backgrounds, which stay unchanged (D2); no change needed. |
+| F7 | Stamp silhouettes | `public/assets/decor/stamp-silhouette-white.svg`, `-lightgreen.svg`, in `hero.jsx:51–66`, `cta.jsx:115`, `PromoPage.astro:127–130`, `Post.astro:74` | The light-green ones in `cta.jsx` sit on green, which stays (D2). The white ones in the hero, the promo page and the blog post hero sit on the page background and glare on dark: they carry the class `siq-decor-stamp`, which dims them with `filter: brightness(0.12)` in dark mode only. |
 | F8 | Web badges | `public/assets/badges/web-badge-de.svg`, `web-badge-en.svg` | Check on a dark background. |
 
 ### 2.5 Images
@@ -108,18 +108,19 @@ Blog images under `public/assets/blog/` are fixtures and are gitignored. The liv
 | R2 | Turnstile | `WaitlistForm.jsx:188–194` doesn't set `data-theme`, so it defaults to `auto`. Check its appearance in dark. |
 | R3 | Footer `#2D2F2A` (`--siq-footer-bg`) | Its dark value has to stay distinguishable from the dark page background. |
 | R4 | Phone mockup frames (`components.jsx` `PhoneMockup`, `blog.css:152` `.phone`) | Black frames on a dark page need an outline or a lighter frame colour. |
+| R5 | Light/dark button in the header | See D3. Checked in Chromium and WebKit: follows the device without a stored choice, the click switches and carries over to blog and promo pages, theme-color follows, no header overflow in 11 languages from 320 to 900 px. |
 
 ## Verification
 
 ### Automated checks
 
-- [ ] V1: no hardcoded colour remains outside `tokens.css` and the fixed colours in section 2.4. This command prints only lines on the fixed-colour list:
+- [x] V1: no hardcoded colour remains outside `tokens.css` and the fixed colours in section 2.4. This command prints only lines on the fixed-colour list:
   `grep -rnE "#[0-9A-Fa-f]{3,8}\b|rgba?\(|'white'|\"white\"|\bwhite\b|\bblack\b" src/components src/layouts src/styles/blog.css src/styles/legal.css src/styles/waitlist.css public/redirect.html public/subscribe/index.html`
-- [ ] V2: `grep -c '4FA902' src/i18n/translations.json` prints `0`.
-- [ ] V3: every value in `src/lib/tokens.js` starts with `var(--siq-` or is a non-colour value.
-- [ ] V4: every `--siq-*` colour variable in `tokens.css` has a dark value: compare the variable names in `:root` with the dark block.
-- [ ] V5: after `npm run build`, every HTML file in `dist/` contains `name="color-scheme" content="light dark"`.
-- [ ] V6: `npm run build` succeeds.
+- [x] V2: `grep -c '4FA902' src/i18n/translations.json` prints `0`.
+- [x] V3: every value in `src/lib/tokens.js` starts with `var(--siq-` or is a non-colour value.
+- [x] V4: every `--siq-*` colour variable in `tokens.css` has a dark value: compare the variable names in `:root` with the dark block.
+- [x] V5: after `npm run build`, every HTML file in `dist/` contains `name="color-scheme" content="light dark"`.
+- [x] V6: `npm run build` succeeds.
 
 ### Page matrix
 
@@ -146,11 +147,23 @@ Browsers: Safari 27.3 on iOS and macOS, Chrome on desktop.
 | `/404`, `/r/<CODE>` | 404 page |
 | `/redirect.html`, `/subscribe/` | standalone HTML pages |
 
+## Results
+
+- V1: the grep leaves only the Swiss flag (F6), the `theme-color` values (R1) and the variable definitions in `public/redirect.html` and `public/subscribe/index.html`.
+- V4: colour tokens without a dark value are the fixed ones: greens (D2), `--siq-white`, `--siq-black`, `--siq-on-white`, the white and black overlays, `--siq-danger` and `--siq-danger-hover` (red button with white text), `--siq-flag-red`, the green shadows, and gradients that resolve through dark-overridden stops.
+- Light mode is unchanged: all 294 pages were screenshotted at 1280 and 390 px before and after (Chromium, full page) and compared pixel by pixel. What remains:
+  - the QR code on the 12 `/p/` pages, which encodes the test server's port;
+  - rounding of at most 2/255 in a few gradient pixels on `/`, `/de/`, `/404.html` and two blog posts;
+  - one remote card photo on `/blog/day-trips/` resampled with a difference of at most 12/255, with identical markup.
+- FAQ links from `translations.json` compute to `rgb(79, 169, 2)` and weight 600, before and after.
+- Dark mode was reviewed in WebKit at 1280 and 390 px on the page matrix. Video, quote and Sigi-visual blog blocks exist only in fixtures, so there is no live page to view them on.
+- Open: the ADM state of the page matrix on a device with Safari 27.3.
+
 ## Decisions
 
 - D1: no dark screenshots; the light screenshots stay as they are.
 - D2: brand green stays the same in dark mode: `--siq-green`, `--siq-green-dark`, `--siq-green-darker`, `--siq-grad-green` keep their light values, including the final CTA and green bands.
-- D3: no theme switch; the site follows the device setting.
+- D3 (revised 2026-12-18): a light/dark button in the header (`chrome.jsx` `ThemeToggle`). Without a stored choice the site follows the device setting; a click stores `theme` in localStorage. `ThemeScript.astro` in the page head sets `data-theme` on `<html>`, and the dark tokens apply under `:root[data-theme="dark"]`. The header breakpoints moved up by the button's width: Swiss Made 652, wordmark 520, language flag 428, Sign In 402. Above 900 the header ran off the right edge before this change (up to 1268 px in French, at every width in Romanian); now Swiss Made drops from 1137 to 1272, the nav links drop at 1136 and below, and Romanian uses tighter link spacing. Checked in Chromium and WebKit, 17 pages including legal, blog and waitlist, 320 to 1920 px: no overflow.
 - D4: the whole site ships in one release.
 
 ## Appendix: line inventory
@@ -176,7 +189,7 @@ Lines with hardcoded colours as of commit `5a78d07`. Each line has to be migrate
 - `src/styles/blog.css`: 15, 16, 20, 27, 35, 38, 44, 45, 51, 54, 55, 56, 63, 64, 68, 69, 73, 74, 78, 90, 91, 92, 93, 95, 98, 101, 103, 104, 106, 115, 116, 127, 130, 131, 135, 140, 142, 143, 144, 145, 148, 152, 154, 157, 160, 161, 162, 168, 170, 174, 203, 204, 205, 206, 207, 208, 214, 215, 216, 248, 249, 259, 261, 262, 263, 267, 270, 271, 273, 285, 286, 287, 288, 289, 296, 297, 306, 308, 309, 317, 318, 319, 321, 322, 325, 330, 343, 344, 345, 346, 357, 359, 362, 363, 375, 376, 377, 378, 379, 383, 384
 - `src/styles/legal.css`: 14, 22, 28, 36, 44, 50, 57, 68, 72, 84, 87, 91, 92, 98, 104, 110, 118, 124, 125, 136, 145, 153, 160, 161, 172, 176, 188, 189, 190, 194, 195, 196
 - `src/styles/waitlist.css`: 53, 67, 73, 92, 96, 114
-- `src/styles/tokens.css`: 85–95 (shadows), 98–101 (gradients), 277
+- `src/styles/tokens.css`: 85–95 (shadows), 98–101 (gradients), 277, and the `white` keyword in `.siq-pill`, `.siq-pill--neutral`, `.siq-cta`, `.siq-input`
 - `src/i18n/translations.json`: 2660–2670, 2780–2790, 2870–2880
 - `public/redirect.html`: 22, 23, 30
 - `public/subscribe/index.html`: 24, 25, 32

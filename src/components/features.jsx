@@ -16,13 +16,13 @@ const Act = ({ idx, i18nBase, bulletCount, screen, dark, pose, accent, right, si
       position: 'relative', overflow: 'hidden',
       background: isDark
         ? `linear-gradient(135deg, ${SIQ.green} 0%, ${SIQ.greenDark} 100%)`
-        : (idx % 2 === 0 ? '#F9F9F9' : '#FFFFFF'),
+        : (idx % 2 === 0 ? SIQ.bg : SIQ.surface),
       padding: '110px 0',
     }}>
       {isDark && <div style={{
         position: 'absolute', bottom: -200, left: -200,
         width: 600, height: 600, borderRadius: '50%',
-        background: 'rgba(255,255,255,0.08)', zIndex: 0,
+        background: SIQ.whiteA[8], zIndex: 0,
       }}/>}
 
       {bgSilhouette && !isDark && (
@@ -37,14 +37,14 @@ const Act = ({ idx, i18nBase, bulletCount, screen, dark, pose, accent, right, si
           <SigiSilhouette
             pose={bgSilhouette.pose}
             size={bgSilhouette.size ?? 760}
-            color={bgSilhouette.color ?? 'rgba(102,226,4,0.16)'}
+            color={bgSilhouette.color ?? SIQ.greenA16}
             flip={bgSilhouette.flip ?? (bgSilhouette.faceInward !== false ? !flip : flip)}
           />
         </div>
       )}
 
       {silhouette && isDark && (
-        <SigiSilhouette pose="celebrating" size={820} color="rgba(255,255,255,0.14)" className="siq-bg-silhouette" style={{
+        <SigiSilhouette pose="celebrating" size={820} color={SIQ.whiteA[14]} className="siq-bg-silhouette" style={{
           position: 'absolute', top: -60, right: -260, zIndex: 0,
         }}/>
       )}
@@ -55,7 +55,7 @@ const Act = ({ idx, i18nBase, bulletCount, screen, dark, pose, accent, right, si
         display: 'grid', gridTemplateColumns: flip ? '0.9fr 1.1fr' : '1.1fr 0.9fr', gap: 80, alignItems: 'center',
       }}>
         <div style={{ order: flip ? 2 : 1 }}>
-          <SectionEyebrow color={isDark ? 'rgba(255,255,255,0.85)' : SIQ.green}>
+          <SectionEyebrow color={isDark ? SIQ.whiteA[85] : SIQ.green}>
             <span style={{ marginRight: 10, opacity: 0.6 }}>0{idx}</span>
             <span dangerouslySetInnerHTML={{ __html: t(`${i18nBase}.eyebrow`) }}/>
           </SectionEyebrow>
@@ -64,26 +64,26 @@ const Act = ({ idx, i18nBase, bulletCount, screen, dark, pose, accent, right, si
           </SectionTitle>
           <p style={{
             fontSize: 18, lineHeight: 1.65, marginBottom: 24,
-            color: isDark ? 'rgba(255,255,255,0.92)' : SIQ.fgSubtle, maxWidth: 520,
+            color: isDark ? SIQ.whiteA[92] : SIQ.fgSubtle, maxWidth: 520,
           }} dangerouslySetInnerHTML={{ __html: t(`${i18nBase}.body`) }}/>
           <ul className="siq-bullets" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {Array.from({ length: bulletCount }, (_, bi) => (
               <li key={bi} style={{ display: 'flex', gap: 14, padding: '10px 0', alignItems: 'flex-start' }}>
                 <span style={{
                   flexShrink: 0, width: 24, height: 24, borderRadius: '50%',
-                  background: isDark ? 'rgba(255,255,255,0.95)' : SIQ.green,
-                  color: isDark ? SIQ.greenDarker : 'white',
+                  background: isDark ? SIQ.whiteA[95] : SIQ.green,
+                  color: isDark ? SIQ.greenDarker : SIQ.white,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2,
                 }}><Icons.Check size={14}/></span>
-                <span style={{ color: isDark ? 'white' : SIQ.fg, fontSize: 16, lineHeight: 1.55 }} dangerouslySetInnerHTML={{ __html: t(`${i18nBase}.bullet.${bi + 1}`) }}/>
+                <span style={{ color: isDark ? SIQ.white : SIQ.fg, fontSize: 16, lineHeight: 1.55 }} dangerouslySetInnerHTML={{ __html: t(`${i18nBase}.bullet.${bi + 1}`) }}/>
               </li>
             ))}
           </ul>
           {accent && (
             <div className="siq-accent" style={{
               marginTop: 28, padding: '12px 18px', display: 'inline-flex', alignItems: 'center', gap: 10,
-              background: isDark ? 'rgba(255,255,255,0.16)' : SIQ.greenTint,
-              color: isDark ? 'white' : SIQ.greenDarker,
+              background: isDark ? SIQ.whiteA[16] : SIQ.greenTint,
+              color: isDark ? SIQ.white : SIQ.greenDarker,
               borderRadius: 12, fontSize: 14, fontWeight: 600,
             }}>{accent}</div>
           )}
@@ -91,18 +91,18 @@ const Act = ({ idx, i18nBase, bulletCount, screen, dark, pose, accent, right, si
             <div style={{ marginTop: 32 }}>
               <div style={{
                 fontSize: 12, fontWeight: 700, letterSpacing: '0.14em',
-                color: isDark ? 'rgba(255,255,255,0.7)' : SIQ.fgMuted,
+                color: isDark ? SIQ.whiteA[70] : SIQ.fgMuted,
                 textTransform: 'uppercase', marginBottom: 12,
               }} dangerouslySetInnerHTML={{ __html: t('features.catalogs_label') }}/>
               <div className="siq-countries" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 {countries.map(x => (
                   <div key={x.c} style={{
                     display: 'inline-flex', alignItems: 'center', gap: 8,
-                    background: isDark ? 'rgba(255,255,255,0.12)' : 'white',
+                    background: isDark ? SIQ.whiteA[12] : SIQ.surface,
                     padding: '8px 14px', borderRadius: 25,
-                    border: `1px solid ${isDark ? 'rgba(255,255,255,0.18)' : SIQ.border}`,
+                    border: `1px solid ${isDark ? SIQ.whiteA[18] : SIQ.border}`,
                     fontWeight: 600, fontSize: 13,
-                    color: isDark ? 'white' : SIQ.fg,
+                    color: isDark ? SIQ.white : SIQ.fg,
                   }}><span style={{ fontSize: 16 }}>{x.f}</span>{x.c}</div>
                 ))}
               </div>
@@ -110,7 +110,7 @@ const Act = ({ idx, i18nBase, bulletCount, screen, dark, pose, accent, right, si
                 <>
                   <div style={{
                     fontSize: 12, fontWeight: 700, letterSpacing: '0.14em',
-                    color: isDark ? 'rgba(255,255,255,0.7)' : SIQ.fgMuted,
+                    color: isDark ? SIQ.whiteA[70] : SIQ.fgMuted,
                     textTransform: 'uppercase', margin: '22px 0 12px',
                   }} dangerouslySetInnerHTML={{ __html: t('features.upcoming_label') }}/>
                   <div className="siq-countries" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -119,9 +119,9 @@ const Act = ({ idx, i18nBase, bulletCount, screen, dark, pose, accent, right, si
                         display: 'inline-flex', alignItems: 'center', gap: 8,
                         background: 'transparent',
                         padding: '8px 14px', borderRadius: 25,
-                        border: `1px dashed ${isDark ? 'rgba(255,255,255,0.30)' : '#CBCBCB'}`,
+                        border: `1px dashed ${isDark ? SIQ.whiteA[30] : SIQ.borderDashed}`,
                         fontWeight: 600, fontSize: 13,
-                        color: isDark ? 'rgba(255,255,255,0.75)' : SIQ.fgMuted,
+                        color: isDark ? SIQ.whiteA[75] : SIQ.fgMuted,
                       }}><span style={{ fontSize: 16, opacity: 0.55 }}>{x.f}</span>{x.c}</div>
                     ))}
                   </div>
@@ -201,7 +201,7 @@ export const ThreeActs = () => {
 export const SigiVision = () => {
   const t = useT();
   return (
-    <section id="sigivision" className="siq-section" style={{ padding: '110px 0', background: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
+    <section id="sigivision" className="siq-section" style={{ padding: '110px 0', background: SIQ.surface, position: 'relative', overflow: 'hidden' }}>
       <div className="siq-container" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', textAlign: 'center', position: 'relative', zIndex: 1 }}>
         <SectionEyebrow><span dangerouslySetInnerHTML={{ __html: t('sigivision.eyebrow') }}/></SectionEyebrow>
         <GradientHeadline className="siq-headline" style={{ marginBottom: 18, maxWidth: 880, margin: '0 auto 18px' }}>
@@ -222,7 +222,7 @@ export const SigiVision = () => {
             }}>
               <div style={{
                 fontSize: 56, fontWeight: 800, lineHeight: 1, marginBottom: 10,
-                background: 'linear-gradient(135deg, #2D5016 0%, #66E204 50%, #A8E063 100%)',
+                background: SIQ.gradStats,
                 WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent',
               }} dangerouslySetInnerHTML={{ __html: t(`${s.base}.value`) }}/>
               <div style={{ fontSize: 16, fontWeight: 700, color: SIQ.fg, marginBottom: 6 }} dangerouslySetInnerHTML={{ __html: t(`${s.base}.label`) }}/>
@@ -239,7 +239,7 @@ export const MeetSigi = () => {
   const t = useT();
   const lang = useLang();
   return (
-    <section className="siq-section" style={{ padding: '110px 0', background: '#F9F9F9', position: 'relative', overflow: 'hidden' }}>
+    <section className="siq-section" style={{ padding: '110px 0', background: SIQ.bg, position: 'relative', overflow: 'hidden' }}>
       <div className="siq-container siq-split" style={{
         maxWidth: 1280, margin: '0 auto', padding: '0 24px',
         display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: 80, alignItems: 'center',
@@ -262,7 +262,7 @@ export const MeetSigi = () => {
               <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                 <span style={{
                   flexShrink: 0, width: 22, height: 22, borderRadius: '50%',
-                  background: SIQ.green, color: 'white',
+                  background: SIQ.green, color: SIQ.white,
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 1,
                 }}><Icons.Check size={14}/></span>
                 <span style={{ fontSize: 15, color: SIQ.fg, lineHeight: 1.55 }} dangerouslySetInnerHTML={{ __html: t(`meet_sigi.feature.${i}`) }}/>

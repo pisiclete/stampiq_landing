@@ -25,28 +25,28 @@ const PressIssue = ({ issue }) => {
   const k = (suffix) => `press.issue.${issue.id}.${suffix}`;
   return (
     <div className="siq-press" style={{
-      background: 'white', borderRadius: 20, padding: 40,
+      background: SIQ.surface, borderRadius: 20, padding: 40,
       border: `1px solid ${SIQ.border}`,
-      boxShadow: '0 10px 40px rgba(0,0,0,0.08)',
+      boxShadow: `0 10px 40px ${SIQ.shade[8]}`,
       display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 50, alignItems: 'center',
     }}>
       <a href={issue.pdf} target="_blank" rel="noopener" style={{
-        aspectRatio: '210/297', background: 'white', borderRadius: 12,
+        aspectRatio: '210/297', background: SIQ.surface, borderRadius: 12,
         display: 'block', position: 'relative', overflow: 'hidden',
         border: `1px solid ${SIQ.border}`,
-        boxShadow: '0 12px 36px rgba(0,0,0,0.12)',
+        boxShadow: `0 12px 36px ${SIQ.shade[12]}`,
         transition: 'transform 0.25s ease, box-shadow 0.25s ease',
         cursor: 'pointer',
       }}
-        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 20px 50px rgba(0,0,0,0.18)'; }}
-        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 12px 36px rgba(0,0,0,0.12)'; }}
+        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 20px 50px ${SIQ.shade[18]}`; }}
+        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = `0 12px 36px ${SIQ.shade[12]}`; }}
       >
         <img src={issue.cover} alt={issue.alt} style={{
           width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block',
         }}/>
         <div style={{
           position: 'absolute', top: 14, left: 14,
-          padding: '6px 12px', background: 'rgba(0,0,0,0.75)', color: 'white',
+          padding: '6px 12px', background: SIQ.blackA75, color: SIQ.white,
           borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em',
         }} dangerouslySetInnerHTML={{ __html: t(k('tag')) }}/>
       </a>
@@ -56,7 +56,7 @@ const PressIssue = ({ issue }) => {
           {issue.advertorial && (
             <span style={{
               padding: '3px 10px', borderRadius: 999,
-              border: `1px solid ${SIQ.border}`, background: '#F4F4F4', color: SIQ.fgMuted,
+              border: `1px solid ${SIQ.border}`, background: SIQ.surfaceMuted, color: SIQ.fgMuted,
               fontSize: 11, fontWeight: 700, letterSpacing: '0.10em', textTransform: 'uppercase',
               whiteSpace: 'nowrap',
             }} dangerouslySetInnerHTML={{ __html: t('press.advertorial') }}/>
@@ -67,9 +67,9 @@ const PressIssue = ({ issue }) => {
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <a href={issue.pdf} target="_blank" rel="noopener" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 22px',
-            background: SIQ.green, color: 'white', borderRadius: 25,
+            background: SIQ.green, color: SIQ.white, borderRadius: 25,
             textDecoration: 'none', fontSize: 14, fontWeight: 600,
-            boxShadow: '0 6px 16px rgba(102,226,4,0.35)',
+            boxShadow: `0 6px 16px ${SIQ.greenA35}`,
           }}><span dangerouslySetInnerHTML={{ __html: t('press.cta') }}/><Icons.Arrow size={16}/></a>
         </div>
       </div>
@@ -88,8 +88,8 @@ const CarouselArrow = ({ dir, label, onClick }) => (
       [dir === 'left' ? 'left' : 'right']: -22,
       width: 44, height: 44, borderRadius: '50%',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'white', border: `1px solid ${SIQ.border}`, color: SIQ.fg,
-      boxShadow: '0 4px 14px rgba(0,0,0,0.12)', cursor: 'pointer', zIndex: 2,
+      background: SIQ.surface, border: `1px solid ${SIQ.border}`, color: SIQ.fg,
+      boxShadow: `0 4px 14px ${SIQ.shade[12]}`, cursor: 'pointer', zIndex: 2,
     }}>
     <Icons.Arrow dir={dir} size={20}/>
   </button>
@@ -164,7 +164,7 @@ const PressCarousel = () => {
 export const Press = () => {
   const t = useT();
   return (
-    <section id="press" className="siq-section" style={{ padding: '110px 0', background: '#F9F9F9' }}>
+    <section id="press" className="siq-section" style={{ padding: '110px 0', background: SIQ.bg }}>
       <div className="siq-container" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: 50 }}>
           <SectionEyebrow><span dangerouslySetInnerHTML={{ __html: t('press.eyebrow') }}/></SectionEyebrow>
@@ -183,7 +183,7 @@ export const Press = () => {
 export const Founder = () => {
   const t = useT();
   return (
-    <section id="about" className="siq-section" style={{ padding: '110px 0', background: '#F9F9F9' }}>
+    <section id="about" className="siq-section" style={{ padding: '110px 0', background: SIQ.bg }}>
       <div className="siq-container" style={{ maxWidth: 900, margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
         <SectionEyebrow><span dangerouslySetInnerHTML={{ __html: t('founder.eyebrow') }}/></SectionEyebrow>
         <GradientHeadline className="siq-headline" style={{ marginBottom: 30 }}>
@@ -193,7 +193,7 @@ export const Founder = () => {
           {[1, 2, 3].map(i => (
             <img key={i} src={`/assets/founder/portrait-${i}.webp`} alt="" style={{
               width: 160, height: 160, objectFit: 'cover', borderRadius: 16,
-              boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+              boxShadow: `0 8px 24px ${SIQ.shade[12]}`,
             }}/>
           ))}
         </div>

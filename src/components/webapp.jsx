@@ -23,7 +23,7 @@ export const WebApp = () => {
   }, [lang]);
 
   return (
-    <section id="webapp" className="siq-section" style={{ padding: '110px 0', background: '#FFFFFF' }}>
+    <section id="webapp" className="siq-section" style={{ padding: '110px 0', background: SIQ.surface }}>
       <div className="siq-container" style={{ maxWidth: 1180, margin: '0 auto', padding: '0 24px' }}>
         <div className="siq-section-intro" style={{ textAlign: 'center', maxWidth: 720, margin: '0 auto 46px' }}>
           <SectionEyebrow><span dangerouslySetInnerHTML={{ __html: t('webapp.eyebrow') }}/></SectionEyebrow>
@@ -41,7 +41,7 @@ export const WebApp = () => {
           loading="lazy"
           style={{
             width: '100%', height: 'auto', display: 'block',
-            borderRadius: 16, boxShadow: '0 16px 40px rgba(0,0,0,0.14)',
+            borderRadius: 16, boxShadow: `0 16px 40px ${SIQ.shade[14]}`,
           }}
         />
 
@@ -53,7 +53,7 @@ export const WebApp = () => {
             <li key={key} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
               <span style={{
                 flexShrink: 0, width: 22, height: 22, borderRadius: '50%',
-                background: SIQ.green, color: 'white',
+                background: SIQ.green, color: SIQ.white,
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 1,
               }}><Icons.Check size={14}/></span>
               <span style={{ fontSize: 15, color: SIQ.fg, lineHeight: 1.55 }} dangerouslySetInnerHTML={{ __html: t(key) }}/>
@@ -64,10 +64,10 @@ export const WebApp = () => {
         <div style={{ textAlign: 'center', marginTop: 36 }}>
           <a href={href} target="_blank" rel="noopener" style={{
             display: 'inline-flex', alignItems: 'center', gap: 10,
-            background: SIQ.green, color: 'white',
+            background: SIQ.green, color: SIQ.white,
             padding: '14px 30px', borderRadius: 999,
             textDecoration: 'none', fontSize: 15, fontWeight: 700,
-            boxShadow: '0 8px 25px rgba(102,226,4,0.40)',
+            boxShadow: `0 8px 25px ${SIQ.greenA40}`,
           }}><span dangerouslySetInnerHTML={{ __html: t('webapp.cta') }}/><Icons.Arrow size={18}/></a>
         </div>
       </div>

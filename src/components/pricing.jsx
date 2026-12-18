@@ -9,7 +9,7 @@ const PriceFeatureRow = ({ icon, titleKey, descKey, t }) => (
   <div style={{ display: 'flex', gap: 14, padding: '12px 0', alignItems: 'flex-start' }}>
     <div style={{
       flexShrink: 0, width: 40, height: 40, borderRadius: '50%',
-      background: '#EFEFEF', color: '#5C5C5C',
+      background: SIQ.chipBg, color: SIQ.chipFg,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
     }}>{icon}</div>
     <div style={{ flex: 1 }}>
@@ -104,17 +104,17 @@ export const Pricing = () => {
     return (
       <div key={tier.key} style={{
         position: 'relative',
-        background: 'white',
+        background: SIQ.surface,
         border: `2.5px solid ${SIQ.green}`,
         borderRadius: 18,
-        boxShadow: tier.popular ? '0 22px 50px rgba(102,226,4,0.22)' : '0 8px 24px rgba(0,0,0,0.06)',
+        boxShadow: tier.popular ? `0 22px 50px ${SIQ.greenA22}` : `0 8px 24px ${SIQ.shade[6]}`,
         transform: tier.popular ? 'translateY(-12px)' : 'none',
         display: 'flex', flexDirection: 'column',
         overflow: 'hidden',
       }}>
         <div style={{
-          background: isGreen ? SIQ.green : '#F4F4F4',
-          color: isGreen ? 'white' : SIQ.fg,
+          background: isGreen ? SIQ.green : SIQ.surfaceMuted,
+          color: isGreen ? SIQ.white : SIQ.fg,
           padding: '24px 28px 22px',
           position: 'relative',
         }}>
@@ -122,7 +122,7 @@ export const Pricing = () => {
             <div style={{ fontSize: 16, fontWeight: 700, whiteSpace: 'nowrap' }} dangerouslySetInnerHTML={{ __html: t(`pricing.tier.${tier.key}.name`) }}/>
             {tier.popular && (
               <div style={{
-                background: 'white', color: SIQ.greenDarker,
+                background: SIQ.white, color: SIQ.greenDarker,
                 padding: '4px 12px', borderRadius: 20, fontSize: 11, fontWeight: 700,
                 whiteSpace: 'nowrap',
               }} dangerouslySetInnerHTML={{ __html: t('pricing.most_popular') }}/>
@@ -138,7 +138,7 @@ export const Pricing = () => {
               </>
             )}
           </div>
-          <div style={{ marginTop: 10, fontSize: 13.5, color: isGreen ? 'rgba(255,255,255,0.92)' : SIQ.fgSubtle, lineHeight: 1.5 }} dangerouslySetInnerHTML={{ __html: t(`pricing.plan.${tier.key}.summary`) }}/>
+          <div style={{ marginTop: 10, fontSize: 13.5, color: isGreen ? SIQ.whiteA[92] : SIQ.fgSubtle, lineHeight: 1.5 }} dangerouslySetInnerHTML={{ __html: t(`pricing.plan.${tier.key}.summary`) }}/>
         </div>
 
         <div style={{ padding: '20px 24px 26px', display: 'flex', flexDirection: 'column', flex: 1 }}>
@@ -150,7 +150,7 @@ export const Pricing = () => {
               fontSize: 14, fontWeight: 600,
             }}>
               <span style={{
-                width: 20, height: 20, borderRadius: '50%', background: SIQ.green, color: 'white',
+                width: 20, height: 20, borderRadius: '50%', background: SIQ.green, color: SIQ.white,
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
               }}><Icons.Check size={12}/></span>
               <span dangerouslySetInnerHTML={{ __html: t(`pricing.plan.${tier.key}.inherits`) }}/>
@@ -170,10 +170,10 @@ export const Pricing = () => {
             marginTop: 20, display: 'block', textAlign: 'center',
             padding: '14px 22px', borderRadius: 12,
             fontSize: 15, fontWeight: 700, textDecoration: 'none',
-            background: tier.popular ? SIQ.green : 'white',
-            color: tier.popular ? 'white' : SIQ.greenDarker,
+            background: tier.popular ? SIQ.green : SIQ.surface,
+            color: tier.popular ? SIQ.white : SIQ.greenDarker,
             border: tier.popular ? 'none' : `2px solid ${SIQ.green}`,
-            boxShadow: tier.popular ? '0 8px 20px rgba(102,226,4,0.35)' : 'none',
+            boxShadow: tier.popular ? `0 8px 20px ${SIQ.greenA35}` : 'none',
           }} dangerouslySetInnerHTML={{ __html: t(`pricing.tier.${tier.key}.cta`) }}/>
         </div>
       </div>
@@ -181,7 +181,7 @@ export const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="siq-section" style={{ padding: '110px 0', background: '#F9F9F9' }}>
+    <section id="pricing" className="siq-section" style={{ padding: '110px 0', background: SIQ.bg }}>
       <div className="siq-container" style={{ maxWidth: 1320, margin: '0 auto', padding: '0 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <SectionEyebrow><span dangerouslySetInnerHTML={{ __html: t('pricing.eyebrow') }}/></SectionEyebrow>
@@ -190,8 +190,8 @@ export const Pricing = () => {
           </GradientHeadline>
           <p style={{ fontSize: 18, color: SIQ.fgSubtle, maxWidth: 600, margin: '0 auto 32px', lineHeight: 1.6 }} dangerouslySetInnerHTML={{ __html: t('pricing.sub') }}/>
           <div style={{
-            display: 'inline-flex', background: 'white', padding: 6, borderRadius: 999,
-            border: `1.5px solid ${SIQ.border}`, boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
+            display: 'inline-flex', background: SIQ.surface, padding: 6, borderRadius: 999,
+            border: `1.5px solid ${SIQ.border}`, boxShadow: `0 2px 8px ${SIQ.shade[4]}`,
           }}>
             {[
               { key: 'monthly', i18nKey: 'pricing.toggle.monthly' },
@@ -203,13 +203,13 @@ export const Pricing = () => {
                   padding: '10px 28px', border: 0, cursor: 'pointer', borderRadius: 999,
                   fontSize: 15, fontWeight: 700, fontFamily: 'inherit',
                   background: active ? SIQ.green : 'transparent',
-                  color: active ? 'white' : SIQ.fg,
+                  color: active ? SIQ.white : SIQ.fg,
                   transition: 'all 0.2s',
                   display: 'inline-flex', alignItems: 'center', gap: 8,
                 }}>
                   <span dangerouslySetInnerHTML={{ __html: t(opt.i18nKey) }}/>
                   {opt.save && <span style={{
-                    color: active ? 'white' : SIQ.greenDarker, fontWeight: 700, fontSize: 14,
+                    color: active ? SIQ.white : SIQ.greenDarker, fontWeight: 700, fontSize: 14,
                   }}>{opt.save}</span>}
                 </button>
               );

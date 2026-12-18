@@ -14,7 +14,7 @@ function Content() {
       justifyContent: 'center', padding: 24, background: SIQ.bg,
     }}>
       <div style={{
-        maxWidth: 540, width: '100%', textAlign: 'center', background: 'white',
+        maxWidth: 540, width: '100%', textAlign: 'center', background: SIQ.surface,
         borderRadius: 24, boxShadow: SIQ.shadow.card, padding: '56px 32px',
       }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 28 }}>

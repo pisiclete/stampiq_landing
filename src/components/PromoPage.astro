@@ -5,6 +5,7 @@
 // and shows elements. It never navigates: a JS redirect on /p, /r, /s breaks
 // universal-link resolution.
 import '../styles/tokens.css';
+import ThemeScript from './ThemeScript.astro';
 import { Logo, SigiPose, SCREEN_LANGS } from './components.jsx';
 import { tFor } from '../i18n/lookup.js';
 import { PAGE_LANGS } from '../i18n/langs.mjs';
@@ -63,6 +64,10 @@ const check =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C1F1A" />
+    <ThemeScript />
     <title>StampIQ</title>
     <link rel="icon" type="image/png" href="/favicon.png?v=2" />
     <slot name="head" />
@@ -124,10 +129,10 @@ const check =
         </div>
 
         <div class="phone-wrap" aria-hidden="true">
-          <img class="decor d1" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
-          <img class="decor d2" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
-          <img class="decor d3" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
-          <img class="decor d4" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
+          <img class="decor d1 siq-decor-stamp" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
+          <img class="decor d2 siq-decor-stamp" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
+          <img class="decor d3 siq-decor-stamp" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
+          <img class="decor d4 siq-decor-stamp" src="/assets/decor/stamp-silhouette-white.svg" alt="" />
           <div class="phone">
             <div class="screen"><img id="phoneShot" src="/assets/screens/en/home.webp" alt="" /></div>
           </div>
@@ -308,7 +313,7 @@ const check =
       }
       .lead {
         font-size: var(--siq-fs-lg);
-        color: #555555;
+        color: var(--siq-fg-subtle);
         line-height: 1.55;
         margin: 0 auto 28px;
         max-width: 540px;
@@ -352,7 +357,7 @@ const check =
         font: inherit;
         font-size: var(--siq-fs-base);
         font-weight: var(--siq-fw-semibold);
-        color: #ffffff;
+        color: var(--siq-white);
         background: var(--siq-green-darker);
         border: 0;
         border-radius: var(--siq-radius-sm);
@@ -385,7 +390,7 @@ const check =
         height: 24px;
         border-radius: 50%;
         background: var(--siq-green);
-        color: #ffffff;
+        color: var(--siq-white);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -393,7 +398,7 @@ const check =
       }
       .howto {
         font-size: var(--siq-fs-md);
-        color: #555555;
+        color: var(--siq-fg-subtle);
         line-height: 1.55;
         margin: 18px auto 0;
         max-width: 460px;
@@ -435,9 +440,9 @@ const check =
         gap: 9px;
         padding: 0 16px;
         box-sizing: border-box;
-        background: #000000;
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: var(--siq-black);
+        color: var(--siq-white);
+        border: 1px solid var(--siq-white-a30);
         text-decoration: none;
         text-align: left;
       }
@@ -477,12 +482,12 @@ const check =
         align-items: center;
         gap: 14px;
         padding: 10px 16px 10px 10px;
-        background: var(--siq-surface);
+        background: var(--siq-white);
         border-radius: var(--siq-radius-md);
         box-shadow: var(--siq-shadow-soft);
         font-size: var(--siq-fs-sm);
         font-weight: var(--siq-fw-medium);
-        color: var(--siq-fg);
+        color: var(--siq-on-white);
         max-width: 200px;
         text-align: left;
       }
@@ -536,20 +541,20 @@ const check =
         z-index: 1;
         width: 250px;
         height: 516px;
-        background: #000000;
+        background: var(--siq-black);
         border-radius: 38px;
         padding: 8px;
         box-sizing: border-box;
         box-shadow:
-          0 30px 60px rgba(0, 0, 0, 0.25),
-          0 0 0 2px #1a1a1a;
+          0 30px 60px var(--siq-shade-25),
+          0 0 0 2px var(--siq-phone-bezel);
       }
       .screen {
         width: 100%;
         height: 100%;
         border-radius: 30px;
         overflow: hidden;
-        background: #ffffff;
+        background: var(--siq-white);
       }
       .screen img {
         width: 100%;

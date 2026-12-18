@@ -207,23 +207,29 @@ html, body { overflow-x: hidden; }
 /* ============================================================
    HEADER — drop one element at a time as the width runs out
    ============================================================ */
-/* Each breakpoint is measured against French, the widest language: nav links at 900, Swiss Made at 640, the wordmark at 500, the language flag at 410, Sign In at 384. Download always stays. */
-@media (max-width: 900px) {
-  .siq-nav { padding: 12px 20px !important; gap: 12px !important; }
-  .siq-nav-links { display: none !important; }
-  .siq-nav-pills { gap: 8px !important; }
-}
-@media (max-width: 640px) {
+/* Each breakpoint is measured against the widest language. From 1273 up everything shows; from 1137 to 1272 Swiss Made drops; at 1136 the nav links drop and Swiss Made returns. Below that: Swiss Made at 652, the wordmark at 520, the language flag at 428, Sign In at 402. Download always stays. Romanian has the longest link labels and fits only with tighter link spacing. */
+html[lang="ro"] .siq-nav-links { gap: 20px !important; margin-left: 8px !important; }
+@media (min-width: 1137px) and (max-width: 1272px) {
   .siq-nav-pill { display: none !important; }
 }
-@media (max-width: 500px) {
+@media (max-width: 1136px) {
+  .siq-nav-links { display: none !important; }
+}
+@media (max-width: 900px) {
+  .siq-nav { padding: 12px 20px !important; gap: 12px !important; }
+  .siq-nav-pills { gap: 8px !important; }
+}
+@media (max-width: 652px) {
+  .siq-nav-pill { display: none !important; }
+}
+@media (max-width: 520px) {
   .siq-logo-full { display: none !important; }
   .siq-logo-mark { display: block !important; }
 }
-@media (max-width: 410px) {
+@media (max-width: 428px) {
   .siq-lang-flag { display: none !important; }
 }
-@media (max-width: 384px) {
+@media (max-width: 402px) {
   .siq-nav-signin { display: none !important; }
 }
 

@@ -11,7 +11,7 @@
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 16px;
-  background: linear-gradient(90deg, #222222 0%, #66E204 100%);
+  background: var(--siq-grad-headline-90);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -19,13 +19,13 @@
 }
 
 .legal-content .last-updated {
-  color: #555555;
+  color: var(--siq-fg-subtle);
   font-size: 16px;
   margin-bottom: 8px;
 }
 
 .legal-content .effective-date {
-  color: #555555;
+  color: var(--siq-fg-subtle);
   font-size: 16px;
   margin-bottom: 48px;
 }
@@ -33,7 +33,7 @@
 .legal-content h2 {
   font-size: 28px;
   font-weight: 700;
-  color: #222222;
+  color: var(--siq-fg);
   margin-top: 48px;
   margin-bottom: 16px;
 }
@@ -41,20 +41,20 @@
 .legal-content h3 {
   font-size: 20px;
   font-weight: 600;
-  color: #222222;
+  color: var(--siq-fg);
   margin-top: 32px;
   margin-bottom: 12px;
 }
 
 .legal-content p {
-  color: #555555;
+  color: var(--siq-fg-subtle);
   line-height: 1.8;
   margin-bottom: 16px;
   font-size: 16px;
 }
 
 .legal-content ul {
-  color: #555555;
+  color: var(--siq-fg-subtle);
   line-height: 1.8;
   margin-bottom: 16px;
   padding-left: 24px;
@@ -65,11 +65,11 @@
 }
 
 .legal-content a {
-  color: #66E204;
+  color: var(--siq-green);
 }
 
 .legal-content a:hover {
-  color: #52C003;
+  color: var(--siq-green-dark);
 }
 
 .legal-content table {
@@ -81,33 +81,33 @@
 
 .legal-content table th,
 .legal-content table td {
-  border: 1px solid #E0E0E0;
+  border: 1px solid var(--siq-border);
   padding: 12px 16px;
   text-align: left;
-  color: #555555;
+  color: var(--siq-fg-subtle);
 }
 
 .legal-content table th {
-  background: #f5f5f5;
-  color: #222222;
+  background: var(--siq-surface-table);
+  color: var(--siq-fg);
   font-weight: 600;
 }
 
 .legal-content hr {
   border: none;
-  border-top: 1px solid #E0E0E0;
+  border-top: 1px solid var(--siq-border);
   margin: 48px 0;
 }
 
 .legal-content .footer-note {
   font-style: italic;
-  color: #555555;
+  color: var(--siq-fg-subtle);
   font-size: 14px;
 }
 
 .back-link {
   display: inline-block;
-  color: #66E204;
+  color: var(--siq-green);
   text-decoration: none;
   font-weight: 500;
   margin-bottom: 24px;
@@ -115,14 +115,14 @@
 }
 
 .back-link:hover {
-  color: #52C003;
+  color: var(--siq-green-dark);
 }
 
 /* Delete-account form */
 
 .deletion-form {
-  background: #FFFFFF;
-  border: 1px solid #E0E0E0;
+  background: var(--siq-surface);
+  border: 1px solid var(--siq-border);
   border-radius: 12px;
   padding: 32px;
   margin-top: 32px;
@@ -133,7 +133,7 @@
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #222222;
+  color: var(--siq-fg);
   margin-bottom: 8px;
 }
 
@@ -142,7 +142,7 @@
   padding: 14px 16px;
   font-size: 16px;
   font-family: 'Roboto', sans-serif;
-  border: 1px solid #E0E0E0;
+  border: 1px solid var(--siq-border);
   border-radius: 8px;
   outline: none;
   transition: border-color 0.2s ease;
@@ -150,15 +150,15 @@
 }
 
 .deletion-form input[type="email"]:focus {
-  border-color: #66E204;
+  border-color: var(--siq-green);
 }
 
 .deletion-form button {
   display: inline-block;
   margin-top: 16px;
   padding: 14px 32px;
-  background: #dc3545;
-  color: white;
+  background: var(--siq-danger);
+  color: var(--siq-white);
   font-size: 16px;
   font-weight: 600;
   font-family: 'Roboto', sans-serif;
@@ -169,11 +169,11 @@
 }
 
 .deletion-form button:hover {
-  background: #c82333;
+  background: var(--siq-danger-hover);
 }
 
 .deletion-form button:disabled {
-  background: #ccc;
+  background: var(--siq-disabled);
   cursor: not-allowed;
 }
 
@@ -185,15 +185,15 @@
 }
 
 .form-message.success {
-  background: #f0fce5;
-  color: #2d7a0a;
-  border: 1px solid #b6e89a;
+  background: var(--siq-green-tint);
+  color: var(--siq-success-fg);
+  border: 1px solid var(--siq-success-border);
 }
 
 .form-message.error {
-  background: #fef2f2;
-  color: #dc3545;
-  border: 1px solid #f5c6cb;
+  background: var(--siq-error-bg);
+  color: var(--siq-danger-fg);
+  border: 1px solid var(--siq-error-border);
 }
 
 @media (max-width: 768px) {

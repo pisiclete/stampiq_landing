@@ -47,7 +47,7 @@ const LanguageSelector = () => {
         onClick={(e) => { e.stopPropagation(); setOpen(o => !o); }}
         style={{
           display: 'inline-flex', alignItems: 'center', gap: 6,
-          background: open ? '#F2F2F2' : 'transparent',
+          background: open ? SIQ.surfaceHover : 'transparent',
           border: `1px solid ${SIQ.border}`,
           borderRadius: 999, padding: '6px 12px',
           fontSize: 13, fontWeight: 600, color: SIQ.fg,
@@ -63,8 +63,8 @@ const LanguageSelector = () => {
       {open && (
         <div style={{
           position: 'absolute', top: 'calc(100% + 8px)', right: 0,
-          background: 'white', border: `1px solid ${SIQ.border}`,
-          borderRadius: 12, boxShadow: '0 12px 32px rgba(0,0,0,0.12)',
+          background: SIQ.surface, border: `1px solid ${SIQ.border}`,
+          borderRadius: 12, boxShadow: `0 12px 32px ${SIQ.shade[12]}`,
           padding: 6, minWidth: 120, zIndex: 100,
           maxHeight: 'min(70vh, 420px)', overflowY: 'auto',
         }}>
@@ -73,7 +73,7 @@ const LanguageSelector = () => {
               onClick={() => { try { localStorage.setItem('language', l.code); } catch (_) {} }}
               style={{
                 display: 'flex', alignItems: 'center', gap: 10, width: '100%',
-                background: lang === l.code ? '#F2F2F2' : 'transparent',
+                background: lang === l.code ? SIQ.surfaceHover : 'transparent',
                 border: 'none', borderRadius: 8, padding: '8px 12px',
                 fontSize: 13, fontWeight: 600, color: SIQ.fg,
                 textDecoration: 'none', textAlign: 'left',
@@ -85,6 +85,30 @@ const LanguageSelector = () => {
         </div>
       )}
     </div>
+  );
+};
+
+const ThemeToggle = () => {
+  const t = useT();
+  return (
+  <button
+    type="button"
+    aria-label={t('nav.theme')}
+    onClick={() => window.siqSetTheme?.(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')}
+    style={{
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      width: 31, height: 31, flexShrink: 0,
+      background: 'transparent', border: `1px solid ${SIQ.border}`,
+      borderRadius: 999, padding: 0, color: SIQ.fg, cursor: 'pointer',
+    }}>
+    <svg className="siq-theme-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg className="siq-theme-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+  </button>
   );
 };
 
@@ -107,7 +131,7 @@ export const Header = () => {
   return (
     <header style={{
       position: 'sticky', top: 0, zIndex: 1000,
-      background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(14px)',
+      background: SIQ.headerGlass, backdropFilter: 'blur(14px)',
       borderBottom: `1px solid ${SIQ.border}`,
     }}>
       <nav className="siq-nav" style={{ maxWidth: 1280, margin: '0 auto', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 24 }}>
@@ -122,20 +146,21 @@ export const Header = () => {
         </div>
         <div className="siq-nav-pills" style={{ marginLeft: 'auto', display: 'flex', gap: 12, alignItems: 'center' }}>
           <Pill variant="neutral" className="siq-nav-pill"><Icons.SwissFlag/><span dangerouslySetInnerHTML={{ __html: t('pill.swiss_made') }}/></Pill>
+          <ThemeToggle/>
           <LanguageSelector/>
           <a href={signInHref(lang)} className="siq-nav-signin" style={{
             display: 'inline-flex', alignItems: 'center',
             border: `1px solid ${SIQ.green}`, color: SIQ.greenDarker,
-            background: 'white', padding: '6px 18px', borderRadius: 25,
+            background: SIQ.surface, padding: '6px 18px', borderRadius: 25,
             textDecoration: 'none', fontSize: 13, fontWeight: 600, lineHeight: 1.4,
             whiteSpace: 'nowrap',
           }} dangerouslySetInnerHTML={{ __html: t('nav.signin') }}/>
           <a href={`${home}#download`} style={{
             display: 'inline-flex', alignItems: 'center',
-            background: SIQ.green, color: 'white', padding: '6px 20px', borderRadius: 25,
+            background: SIQ.green, color: SIQ.white, padding: '6px 20px', borderRadius: 25,
             textDecoration: 'none', fontSize: 13, fontWeight: 600, lineHeight: 1.4,
             whiteSpace: 'nowrap',
-            boxShadow: '0 4px 12px rgba(102,226,4,0.30)',
+            boxShadow: `0 4px 12px ${SIQ.greenA30}`,
           }} dangerouslySetInnerHTML={{ __html: t('nav.download') }}/>
         </div>
       </nav>
@@ -174,7 +199,7 @@ export const Footer = () => {
 
   return (
     <footer style={{
-      background: SIQ.footer, color: 'rgba(255,255,255,0.78)',
+      background: SIQ.footer, color: SIQ.whiteA[78],
       padding: '90px 0 30px',
       position: 'relative', overflow: 'hidden',
     }}>
@@ -184,29 +209,29 @@ export const Footer = () => {
         opacity: 0.18, pointerEvents: 'none',
       }}>
         {['waving', 'magnifying', 'thumbsup', 'celebrating', 'thinking', 'stamp', 'waving'].map((p, i) => (
-          <SigiSilhouette key={i} pose={p} size={48} color="rgba(102,226,4,0.95)"/>
+          <SigiSilhouette key={i} pose={p} size={48} color={SIQ.greenA95}/>
         ))}
       </div>
       <div aria-hidden="true" style={{
         position: 'absolute', top: 80, left: 0, right: 0, height: 1,
-        background: 'rgba(255,255,255,0.06)',
+        background: SIQ.whiteA[6],
       }}/>
       <div className="siq-container" style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}>
         <div className="siq-footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr', gap: 40, marginBottom: 40 }}>
           <div className="siq-footer-brand">
             <Logo height={28} mono/>
-            <p style={{ fontSize: 14, lineHeight: 1.6, margin: '18px 0 18px', color: 'rgba(255,255,255,0.65)', maxWidth: 280 }} dangerouslySetInnerHTML={{ __html: t('footer.tagline') }}/>
-            <Pill variant="neutral" style={{ background: 'rgba(255,255,255,0.10)', color: 'white', border: 'none' }}>
+            <p style={{ fontSize: 14, lineHeight: 1.6, margin: '18px 0 18px', color: SIQ.whiteA[65], maxWidth: 280 }} dangerouslySetInnerHTML={{ __html: t('footer.tagline') }}/>
+            <Pill variant="neutral" style={{ background: SIQ.whiteA[10], color: SIQ.white, border: 'none' }}>
               <Icons.SwissFlag/><span dangerouslySetInnerHTML={{ __html: t('pill.swiss_made') }}/>
             </Pill>
           </div>
           {cols.map(col => (
             <div key={col.titleKey}>
-              <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'white', marginBottom: 16 }} dangerouslySetInnerHTML={{ __html: t(col.titleKey) }}/>
+              <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: SIQ.white, marginBottom: 16 }} dangerouslySetInnerHTML={{ __html: t(col.titleKey) }}/>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {col.items.map(item => (
                   <li key={item.key} className={item.className} style={{ marginBottom: 10 }}>
-                    <a href={item.href} style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: 14 }} dangerouslySetInnerHTML={{ __html: t(item.key) }}/>
+                    <a href={item.href} style={{ color: SIQ.whiteA[65], textDecoration: 'none', fontSize: 14 }} dangerouslySetInnerHTML={{ __html: t(item.key) }}/>
                   </li>
                 ))}
               </ul>
@@ -214,11 +239,11 @@ export const Footer = () => {
           ))}
         </div>
         <div className="siq-footer-copyright" style={{
-          paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.10)',
+          paddingTop: 24, borderTop: `1px solid ${SIQ.whiteA[10]}`,
           display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16,
         }}>
-          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)' }} dangerouslySetInnerHTML={{ __html: t('footer.copyright') }}/>
-          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)' }} dangerouslySetInnerHTML={{ __html: t('footer.supporting') }}/>
+          <div style={{ fontSize: 13, color: SIQ.whiteA[55] }} dangerouslySetInnerHTML={{ __html: t('footer.copyright') }}/>
+          <div style={{ fontSize: 13, color: SIQ.whiteA[45] }} dangerouslySetInnerHTML={{ __html: t('footer.supporting') }}/>
         </div>
       </div>
     </footer>

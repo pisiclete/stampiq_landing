@@ -9,7 +9,7 @@ export const Partner = () => {
   const cardKeys = ['dealers', 'associations', 'publishers', 'press'];
 
   return (
-    <section id="partner" className="siq-section" style={{ padding: '110px 0', background: '#FFFFFF' }}>
+    <section id="partner" className="siq-section" style={{ padding: '110px 0', background: SIQ.surface }}>
       <div className="siq-container" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: 50 }}>
           <SectionEyebrow><span dangerouslySetInnerHTML={{ __html: t('partner.eyebrow') }}/></SectionEyebrow>
@@ -24,10 +24,10 @@ export const Partner = () => {
         }}>
           {cardKeys.map(k => (
             <div key={k} style={{
-              background: 'white',
+              background: SIQ.surface,
               border: `1px solid ${SIQ.border}`,
               borderRadius: 12, padding: '28px 32px',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+              boxShadow: `0 1px 3px ${SIQ.shade[4]}`,
             }}>
               <div style={{ fontSize: 18, fontWeight: 700, color: SIQ.fg, marginBottom: 10 }} dangerouslySetInnerHTML={{ __html: t(`partner.card.${k}.title`) }}/>
               <p style={{ fontSize: 15, lineHeight: 1.6, color: SIQ.fgSubtle, margin: 0 }} dangerouslySetInnerHTML={{ __html: t(`partner.card.${k}.desc`) }}/>
@@ -38,10 +38,10 @@ export const Partner = () => {
         <div style={{ textAlign: 'center' }}>
           <a href="mailto:partnerships@stampiq.io" style={{
             display: 'inline-flex', alignItems: 'center', gap: 10,
-            background: SIQ.green, color: 'white',
+            background: SIQ.green, color: SIQ.white,
             padding: '14px 28px', borderRadius: 999,
             textDecoration: 'none', fontSize: 15, fontWeight: 600,
-            boxShadow: '0 6px 16px rgba(102,226,4,0.35)',
+            boxShadow: `0 6px 16px ${SIQ.greenA35}`,
           }}><span dangerouslySetInnerHTML={{ __html: t('partner.cta') }}/><Icons.Arrow size={16}/></a>
         </div>
       </div>

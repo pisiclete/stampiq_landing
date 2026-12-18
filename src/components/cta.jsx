@@ -8,9 +8,9 @@ const FAQItem = ({ k, defaultOpen, t }) => {
   const [open, setOpen] = useState(!!defaultOpen);
   return (
     <div style={{
-      background: 'white', borderRadius: 14, padding: '20px 24px',
+      background: SIQ.surface, borderRadius: 14, padding: '20px 24px',
       borderLeft: `4px solid ${open ? SIQ.green : SIQ.border}`,
-      transition: 'all 0.2s', boxShadow: open ? '0 4px 16px rgba(0,0,0,0.06)' : 'none',
+      transition: 'all 0.2s', boxShadow: open ? `0 4px 16px ${SIQ.shade[6]}` : 'none',
     }}>
       <button className="siq-faq-q" onClick={() => setOpen(o => !o)} style={{
         background: 'none', border: 0, padding: 0, cursor: 'pointer', width: '100%',
@@ -40,7 +40,7 @@ export const FAQ = () => {
   return (
     <section id="faq" className="siq-section siq-faq-section" style={{
       padding: '110px 0 180px',
-      background: '#FFFFFF',
+      background: SIQ.surface,
       position: 'relative',
       clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 80px), 0 100%)',
     }}>
@@ -104,10 +104,10 @@ export const FinalCTA = () => {
       <div aria-hidden="true" className="siq-stamp-dots" style={{
         position: 'absolute', inset: 0, zIndex: 0, opacity: 0.18,
         backgroundImage: `
-          radial-gradient(circle at 8% 20%, rgba(255,255,255,0.9) 0 2px, transparent 2px),
-          radial-gradient(circle at 22% 75%, rgba(255,255,255,0.7) 0 2px, transparent 2px),
-          radial-gradient(circle at 88% 35%, rgba(255,255,255,0.85) 0 2px, transparent 2px),
-          radial-gradient(circle at 70% 88%, rgba(255,255,255,0.7) 0 2px, transparent 2px)
+          radial-gradient(circle at 8% 20%, ${SIQ.whiteA[90]} 0 2px, transparent 2px),
+          radial-gradient(circle at 22% 75%, ${SIQ.whiteA[70]} 0 2px, transparent 2px),
+          radial-gradient(circle at 88% 35%, ${SIQ.whiteA[85]} 0 2px, transparent 2px),
+          radial-gradient(circle at 70% 88%, ${SIQ.whiteA[70]} 0 2px, transparent 2px)
         `,
       }}/>
       <div className="siq-stamp-shapes" aria-hidden="true">
@@ -122,12 +122,12 @@ export const FinalCTA = () => {
 
       <SigiPose pose="magnifying" size={220} flip className="siq-bg-silhouette siq-final-cta-sigi" style={{
         position: 'absolute', bottom: -20, left: '4%', zIndex: 2,
-        filter: 'drop-shadow(0 18px 40px rgba(0,0,0,0.30))',
+        filter: `drop-shadow(0 18px 40px ${SIQ.sigiShadowCta})`,
       }}/>
 
       <div className="siq-container siq-final-cta-content" style={{ maxWidth: 900, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1, textAlign: 'center' }}>
-        <h2 className="siq-final-cta-h1" style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 800, lineHeight: 1.1, color: 'white', margin: '0 0 20px', textWrap: 'balance' }} dangerouslySetInnerHTML={{ __html: t('final_cta.headline') }}/>
-        <p style={{ fontSize: 19, color: 'rgba(255,255,255,0.92)', lineHeight: 1.55, margin: '0 auto 36px', maxWidth: 540 }} dangerouslySetInnerHTML={{ __html: t('final_cta.body') }}/>
+        <h2 className="siq-final-cta-h1" style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 800, lineHeight: 1.1, color: SIQ.white, margin: '0 0 20px', textWrap: 'balance' }} dangerouslySetInnerHTML={{ __html: t('final_cta.headline') }}/>
+        <p style={{ fontSize: 19, color: SIQ.whiteA[92], lineHeight: 1.55, margin: '0 auto 36px', maxWidth: 540 }} dangerouslySetInnerHTML={{ __html: t('final_cta.body') }}/>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <StoreBadges size="large"/>
         </div>
