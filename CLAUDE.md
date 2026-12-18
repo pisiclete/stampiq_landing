@@ -7,7 +7,7 @@
 StampIQ Landing is the static marketing site and legal pages for stampiq.io, built with Astro and React and deployed to GitHub Pages. It serves six language versions across marketing pages, privacy/terms/account deletion, and a blog system where content is written externally by the cockpit and committed as JSON. The site uses per-language URLs with hreflang tags for SEO, client-side country detection for pricing currency, and a legacy query-string redirect to handle app store listing URLs that were registered before the migration to slash-based language routing.
 
 ## Current status
-The site is active. The latest commit on 2026-11-18 rebuilt the promo code pages with a code field, Professional features, platform store badges, desktop QR handoff, and eleven-language pricing across the Free, Premium, and Professional plans. One open issue remains: final pricing and producibility confirmation from DDM for the DBZ 22 insert.
+The site is active. The latest commit on 2026-12-17 adds a dark mode migration plan covering Safari Adaptive Dark Mode findings, a line inventory, and per-item decisions. One open issue remains: final pricing and producibility confirmation from DDM for the DBZ 22 insert.
 
 ## Recent activity
 - 2026-12-17: Dark mode plan committed: Safari Adaptive Dark Mode findings, migration items with checks, line inventory and decisions (c8d52ed)
