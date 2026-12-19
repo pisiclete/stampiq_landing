@@ -7,7 +7,7 @@
 StampIQ Landing is the static marketing site and legal pages for stampiq.io, built with Astro and React and deployed to GitHub Pages. It serves six language versions across marketing pages, privacy/terms/account deletion, and a blog system where content is written externally by the cockpit and committed as JSON. The site uses per-language URLs with hreflang tags for SEO, client-side country detection for pricing currency, and a legacy query-string redirect to handle app store listing URLs that were registered before the migration to slash-based language routing.
 
 ## Current status
-The site is active. The latest commit on 2026-12-17 adds a dark mode migration plan covering Safari Adaptive Dark Mode findings, a line inventory, and per-item decisions. One open issue remains: final pricing and producibility confirmation from DDM for the DBZ 22 insert.
+The site is active. Dark mode colour tokens, a light/dark header toggle, and header breakpoint fixes above 900 px shipped on 2026-12-18. One open issue remains: final pricing and producibility confirmation from DDM for the DBZ 22 insert.
 
 ## Recent activity
 - 2026-12-18: Dark mode colour tokens, light/dark header toggle, and breakpoint fixes shipped (70d0f17)
@@ -45,5 +45,5 @@ The site is active. The latest commit on 2026-12-17 adds a dark mode migration p
 - Obtain final pricing and producibility confirmation from DDM for DBZ 22 insert.
 
 ## Handoff notes
-The only open item is awaiting DDM's final pricing and producibility confirmation for the DBZ 22 insert (105x210 mm folded, 315x210 mm open). Recent feature work covered the promo code page rebuild, /p/<CODE> ad routes, YouTube ad code static pages excluded from the sitemap, the eleven-language expansion, Turnstile-gated waitlist form, /s/<SCAN_ID> label route, blog addition with mobile layout fixes, Swiss flag newsletter asset, fair-stand privacy policy update, and the /subscribe deep-link path. Daily CLAUDE.md commits appear automated and carry no functional changes.
+The only open item is awaiting DDM's final pricing and producibility confirmation for the DBZ 22 insert (105x210 mm folded, 315x210 mm open). Recent feature work covered dark mode implementation, the promo code page rebuild, /p/<CODE> ad routes, YouTube ad code static pages excluded from the sitemap, the eleven-language expansion, Turnstile-gated waitlist form, /s/<SCAN_ID> label route, blog addition with mobile layout fixes, Swiss flag newsletter asset, fair-stand privacy policy update, and the /subscribe deep-link path. Daily CLAUDE.md commits appear automated and carry no functional changes.
 <!-- sigi-end -->
