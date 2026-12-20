@@ -10,6 +10,7 @@ StampIQ Landing is the static marketing site and legal pages for stampiq.io, bui
 The site is active. Dark mode colour tokens, a light/dark header toggle, and header breakpoint fixes above 900 px shipped on 2026-12-18. One open issue remains: final pricing and producibility confirmation from DDM for the DBZ 22 insert.
 
 ## Recent activity
+- 2026-12-20: Dark mode colour tokens, light/dark header toggle, and breakpoint fixes shipped (70d0f17)
 - 2026-12-18: Dark mode colour tokens, light/dark header toggle, and breakpoint fixes shipped (70d0f17)
 - 2026-12-17: Dark mode plan committed: Safari Adaptive Dark Mode findings, migration items with checks, line inventory and decisions (c8d52ed)
 - 2026-11-18: Promo code pages rebuilt with code field, Professional features, store badge, desktop QR handoff, and eleven-language pricing (commit 9e28447)
@@ -39,7 +40,6 @@ The site is active. Dark mode colour tokens, a light/dark header toggle, and hea
 - 2026-08-02: Under-13 flow disclosed in privacy policy and terms; email images hosted externally (3 commits)
 - 2026-07-14: Synced CLAUDE.md (0e43a33)
 - 2026-07-13: Synced CLAUDE.md (7260173)
-- 2026-07-12: Synced CLAUDE.md (f651a50)
 
 ## Open issues
 - Obtain final pricing and producibility confirmation from DDM for DBZ 22 insert.
